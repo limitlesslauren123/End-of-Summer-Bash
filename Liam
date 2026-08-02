@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>☀️ End of Summer Bash ☀️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(#6fd3ff,#ffd27d);
+overflow-x:hidden;
+color:white;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+position:relative;
+}
+
+h1{
+font-size:4rem;
+margin-bottom:20px;
+text-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+h2{
+font-size:2.4rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.2rem;
+max-width:700px;
+line-height:1.7;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+width:min(700px,90%);
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+margin-top:25px;
+}
+
+.countdown{
+font-size:2rem;
+margin-top:30px;
+font-weight:bold;
+}
+
+.sun{
+position:absolute;
+width:220px;
+height:220px;
+border-radius:50%;
+background:#FFD54F;
+top:60px;
+right:70px;
+box-shadow:0 0 70px #FFD54F;
+animation:floatSun 6s ease-in-out infinite;
+}
+
+@keyframes floatSun{
+50%{transform:translateY(-15px);}
+}
+
+.cloud{
+position:absolute;
+background:white;
+opacity:.8;
+border-radius:100px;
+animation:cloudMove linear infinite;
+}
+
+.cloud:before,.cloud:after{
+content:"";
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+.cloud1{
+width:130px;
+height:45px;
+top:120px;
+left:-200px;
+animation-duration:40s;
+}
+
+.cloud1:before{
+width:60px;
+height:60px;
+top:-25px;
+left:15px;
+}
+
+.cloud1:after{
+width:70px;
+height:70px;
+top:-35px;
+right:15px;
+}
+
+@keyframes cloudMove{
+to{
+transform:translateX(1600px);
+}
+}
+
+.golfball{
+font-size:42px;
+position:fixed;
+bottom:20px;
+left:-80px;
+animation:golfRoll 18s linear infinite;
+}
+
+@keyframes golfRoll{
+0%{
+left:-80px;
+transform:rotate(0deg);
+}
+100%{
+left:110%;
+transform:rotate(900deg);
+}
+}
+
+.pixel{
+position:fixed;
+font-size:28px;
+opacity:0;
+transition:.6s;
+pointer-events:none;
+}
+
+.button{
+margin-top:30px;
+padding:18px 40px;
+background:white;
+color:#333;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.button:hover{
+transform:scale(1.08);
+}
+
+footer{
+padding:50px;
+text-align:center;
+background:#ff7e5f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sun"></div>
+<div class="cloud cloud1"></div>
+
+<div class="golfball">⛳</div>
+
+<section>
+
+<h1>☀️ End of Summer Bash ☀️</h1>
+
+<p>
+One last summer adventure before reality kicks back in.
+Come hang out, play some games, eat some food,
+and enjoy the day. No pressure—if you can make it,
+I'd love to see you!
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+<a class="button" href="#plan">See the Game Plan ↓</a>
+
+</section>
+
+<section id="plan">
+
+<h2>🎉 The Plan</h2>
+
+<div class="card">
+
+<h3>⛳ 10:00 AM – 12:00 PM</h3>
+
+<h2>Topgolf</h2>
+
+<p>
+Let's start the day with golf, laughs,
+food, and friendly competition.
+</p>
+
+<br><br>
+
+<h3>🎮 12:00 PM – 2:00 PM</h3>
+
+<h2>Dave & Buster's</h2>
+
+<p>
+Arcade games, lunch,
+and seeing who walks away with the most tickets.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📍 Meet at Topgolf</h2>
+
+<div class="card">
+
+<p>
+
+Sunday, August 9
+
+<br><br>
+
+10:00 AM
+
+<br><br>
+
+(Insert Topgolf Address Here)
+
+</p>
+
+<br>
+
+<a class="button"
+target="_blank"
+href="https://maps.google.com">
+
+Open in Maps
+
+</a>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>😎 Just Show Up</h2>
+
+<div class="card">
+
+<p>
+
+No RSVP.
+
+No schedule stress.
+
+If you're free, come hang out.
+
+If you're running late, meet us at the next stop.
+
+Just come have fun.
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+Made with ☀️ for one last summer adventure.
+
+</footer>
+
+<script>
+
+const target = new Date("August 9, 2026 10:00:00").getTime();
+
+const countdown = document.getElementById("countdown");
+
+setInterval(()=>{
+
+const now = new Date().getTime();
+
+const distance = target-now;
+
+if(distance<0){
+countdown.innerHTML="🎉 Today's the day!";
+return;
+}
+
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const mins=Math.floor((distance%(1000*60*60))/60000);
+
+countdown.innerHTML=`${days} Days • ${hours} Hours • ${mins} Minutes`;
+
+},1000);
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>900){
+
+for(let i=0;i<20;i++){
+
+const conf=document.createElement("div");
+
+conf.className="pixel";
+
+conf.innerHTML=["🟨","🟥","🟩","🟦","🟪"][Math.floor(Math.random()*5)];
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+
+conf.style.opacity=1;
+conf.style.transform="translateY(-100px) rotate(360deg)";
+
+},50);
+
+setTimeout(()=>conf.remove(),1200);
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
